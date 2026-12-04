@@ -1,0 +1,11 @@
+# Exemple de configuration JDBC pour BiblioJDBCL3
+# Copiez ce fichier vers src/main/resources/db.properties et adaptez vos identifiants.
+
+# --- PostgreSQL 15+ (par défaut) ---
+db.url=jdbc:postgresql://localhost:5432/biblio_l3
+
+# --- MySQL 8+ (décommentez pour utiliser MySQL) ---
+# db.url=jdbc:mysql://localhost:3306/biblio_l3?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+
+db.user=biblio
+db.password=biblio

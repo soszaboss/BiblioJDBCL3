@@ -1,0 +1,36 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: biblio-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: biblio_l3
+      POSTGRES_USER: biblio
+      POSTGRES_PASSWORD: biblio
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./sql/schema-postgres.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - pgdata_biblio:/var/lib/postgresql/data
+
+  mysql:
+    image: mysql:8.4
+    container_name: biblio-mysql
+    profiles: ["mysql"]
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: biblio_l3
+      MYSQL_USER: biblio
+      MYSQL_PASSWORD: biblio
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/schema-mysql.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/02-data.sql:ro
+      - mysqldata_biblio:/var/lib/mysql
+
+volumes:
+  pgdata_biblio:
+  mysqldata_biblio:
